@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB CS SL Paper 1 Trainer</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --line:#d7deea;
+      --accent:#2563eb;
+      --accent-soft:#eaf1ff;
+      --good:#e7f8ec;
+      --bad:#fdeaea;
+      --warn:#fff4d8;
+      --code:#f7f9fd;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.5;
+    }
+    header{
+      background:linear-gradient(135deg,#1d4f91,#3b82f6);
+      color:#fff;
+      padding:28px 20px;
+    }
+    header h1{margin:0 0 8px;font-size:2rem}
+    header p{margin:0;max-width:960px}
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px;
+    }
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:18px;
+      align-items:center;
+    }
+    .toolbar button,.toolbar select,.toolbar input{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:0.95rem;
+    }
+    .toolbar button{
+      background:var(--accent);
+      border:none;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .layout{
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:18px;
+    }
+    .sidebar,.main{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 3px 12px rgba(15,35,70,0.04);
+    }
+    .card h2,.card h3{margin-top:0}
+    .small{
+      color:var(--muted);
+      font-size:0.94rem;
+    }
+    .pill{
+      display:inline-block;
+      background:var(--accent-soft);
+      color:var(--accent);
+      border:1px solid #cfe0ff;
+      border-radius:999px;
+      padding:4px 10px;
+      margin:3px 6px 3px 0;
+      font-size:0.8rem;
+      font-weight:700;
+    }
+    .mode-tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:10px;
+    }
+    .mode-tab{
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .mode-tab.active{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+    .question-card{
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      margin-top:16px;
+    }
+    .question-card:first-child{
+      border-top:none;
+      padding-top:0;
+      margin-top:0;
+    }
+    .marks{
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.9rem;
+    }
+    textarea{
+      width:100%;
+      min-height:120px;
+      resize:vertical;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+      font:inherit;
+      margin-top:8px;
+      background:#fcfdff;
+    }
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+    .controls button{
+      padding:9px 12px;
+      border:none;
+      border-radius:10px;
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .answer{
+      display:none;
+      margin-top:10px;
+      padding:12px;
+      border-radius:12px;
+      background:var(--good);
+      border:1px solid #bfe5c8;
+    }
+    .hint{
+      background:var(--warn);
+      border:1px solid #ead9a7;
+      border-radius:12px;
+      padding:10px 12px;
+      margin:10px 0;
+    }
+    .code{
+      background:var(--code);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+      margin-top:10px;
+      overflow:auto;
+    }
+    pre{
+      margin:0;
+      white-space:pre-wrap;
+      font-family:Consolas, Monaco, monospace;
+      font-size:0.94rem;
+    }
+    .mcq-options{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+    .mcq-option{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:12px;
+      padding:12px;
+      cursor:pointer;
+    }
+    .mcq-option.selected{
+      outline:2px solid var(--accent);
+      background:#f8fbff;
+    }
+    .mcq-option.correct{
+      background:var(--good);
+      border-color:#8fd29f;
+    }
+    .mcq-option.incorrect{
+      background:var(--bad);
+      border-color:#f1aaaa;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .stat{
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+    }
+    .big{
+      font-size:1.4rem;
+      font-weight:700;
+      color:var(--accent);
+    }
+    .filters{
+      display:grid;
+      gap:10px;
+    }
+    .filters label{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-size:0.95rem;
+    }
+    .hidden{display:none}
+    @media (max-width: 930px){
+      .layout{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IB Computer Science SL — Paper 1 Trainer</h1>
+    <p>
+      Short-answer practice, MCQ mode, mark tracking, and random questions based on the themes and answer style used in your uploaded SL Paper 1 and markscheme.
+    </p>
+  </header>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <button onclick="nextRandomQuestion()">Random question</button>
+      <button onclick="toggleAllAnswers()">Toggle all short-answer model answers</button>
+      <button onclick="resetProgress()">Reset progress</button>
+      <input id="studentName" type="text" placeholder="Student name">
+      <select id="sectionFilter" onchange="renderAll()">
+        <option value="all">All sections</option>
+        <option value="A">Section A only</option>
+        <option value="B">Section B only</option>
+      </select>
+      <select id="topicFilter" onchange="renderAll()">
+        <option value="all">All topics</option>
+        <option value="hardware">Hardware / architecture</option>
+        <option value="logic">Logic / abstraction</option>
+        <option value="networks">Networks / security</option>
+        <option value="systems">Legacy / implementation</option>
+        <option value="algorithms">Algorithms / arrays</option>
+      </select>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Mode</h2>
+          <div class="mode-tabs">
+            <button class="mode-tab active" id="tab-short" onclick="setMode('short')">Short answer</button>
+            <button class="mode-tab" id="tab-mcq" onclick="setMode('mcq')">MCQ</button>
+          </div>
+          <p class="small">Switch between structured-answer practice and quick multiple-choice revision.</p>
+        </div>
+
+        <div class="card">
+          <h2>Scoreboard</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="small">MCQs answered</div>
+              <div class="big" id="mcqAnswered">0</div>
+            </div>
+            <div class="stat">
+              <div class="small">MCQs correct</div>
+              <div class="big" id="mcqCorrect">0</div>
+            </div>
+            <div class="stat">
+              <div class="small">Short answers opened</div>
+              <div class="big" id="answersOpened">0</div>
+            </div>
+            <div class="stat">
+              <div class="small">Questions visible</div>
+              <div class="big" id="questionsVisible">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Coverage</h2>
+          <span class="pill">Browser</span>
+          <span class="pill">MAR</span>
+          <span class="pill">Unicode</span>
+          <span class="pill">RAM / Cache</span>
+          <span class="pill">Logic</span>
+          <span class="pill">OSI</span>
+          <span class="pill">Legacy systems</span>
+          <span class="pill">VPN</span>
+          <span class="pill">Firewall</span>
+          <span class="pill">Arrays</span>
+          <span class="pill">Search</span>
+          <span class="pill">Bubble sort</span>
+          <p class="small">These reflect the topics surfaced in the uploaded paper and markscheme. </p>
+        </div>
+
+        <div class="card">
+          <h2>Exam habits</h2>
+          <div class="hint">
+            For “state”, keep it short.  
+            For “outline”, give a little context.  
+            For “explain”, include a cause, effect, or reason.
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="card">
+          <h2 id="modeTitle">Short-answer practice</h2>
+          <div id="questionContainer"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const shortQuestions = [
+      {
+        id:"sa1", section:"A", topic:"hardware", marks:2,
+        q:"What is the main function of a web browser?",
+        a:"A web browser fetches content from web servers and renders or displays web pages so that users can access information on the World Wide Web."
+      },
+      {
+        id:"sa2", section:"A", topic:"hardware", marks:1,
+        q:"What is the purpose of the memory address register (MAR)?",
+        a:"The MAR stores the address of the memory location that is about to be accessed."
+      },
+      {
+        id:"sa3", section:"A", topic:"hardware", marks:2,
+        q:"Give one reason for using Unicode rather than a smaller character set.",
+        a:"Unicode can represent a very large range of characters from many languages and scripts, making data exchange across systems easier."
+      },
+      {
+        id:"sa4", section:"A", topic:"hardware", marks:1,
+        q:"State one characteristic of RAM.",
+        a:"RAM is volatile, so its contents are lost when power is turned off."
+      },
+      {
+        id:"sa5", section:"A", topic:"hardware", marks:3,
+        q:"Explain the use of cache memory.",
+        a:"Cache memory is very fast memory between the CPU and RAM. It stores frequently used instructions and data so that the CPU can access them faster, reducing delays caused by slower main memory."
+      },
+      {
+        id:"sa6", section:"A", topic:"logic", marks:2,
+        q:"What is meant by abstraction?",
+        a:"Abstraction means removing or hiding unnecessary detail so that only the essential features of a problem or object are considered."
+      },
+      {
+        id:"sa7", section:"A", topic:"logic", marks:2,
+        q:"What is meant by a collection?",
+        a:"A collection is a structure that stores multiple data items together as one unit, together with operations or methods for managing them."
+      },
+      {
+        id:"sa8", section:"A", topic:"networks", marks:2,
+        q:"Name any two layers of the OSI model.",
+        a:"Any two valid examples: Physical, Data Link, Network, Transport, Session, Presentation, Application."
+      },
+      {
+        id:"sa9", section:"B", topic:"systems", marks:2,
+        q:"What is a legacy system?",
+        a:"A legacy system is an older system still in use because it remains important to the organization, even though it may be outdated or difficult to maintain."
+      },
+      {
+        id:"sa10", section:"B", topic:"systems", marks:3,
+        q:"Explain one possible problem during data migration.",
+        a:"One possible problem is data loss or corruption. During migration, data may be transferred incorrectly, damaged, or become incompatible, reducing accuracy and disrupting normal work."
+      },
+      {
+        id:"sa11", section:"B", topic:"systems", marks:3,
+        q:"Explain one advantage of parallel running over direct changeover.",
+        a:"Parallel running is safer because the old system continues alongside the new one. If the new system fails, the organization can still rely on the old system."
+      },
+      {
+        id:"sa12", section:"B", topic:"systems", marks:4,
+        q:"Name one end-user training method and give one advantage and one disadvantage.",
+        a:"Example: formal classes. Advantage: users receive direct explanation and support. Disadvantage: training can be expensive and time-consuming."
+      },
+      {
+        id:"sa13", section:"B", topic:"networks", marks:2,
+        q:"Name two technologies used in a VPN.",
+        a:"Examples include tunnelling, encryption, VPN client software, or VPN-capable routers/firewalls."
+      },
+      {
+        id:"sa14", section:"B", topic:"networks", marks:3,
+        q:"Why is compression used when transmitting data?",
+        a:"Compression reduces the size of the data being sent, which lowers transmission time, uses less bandwidth, and can reduce cost."
+      },
+      {
+        id:"sa15", section:"B", topic:"networks", marks:2,
+        q:"How does encryption protect data?",
+        a:"Encryption converts readable data into unreadable ciphertext so that only someone with the correct decryption key can restore and read it."
+      },
+      {
+        id:"sa16", section:"B", topic:"networks", marks:2,
+        q:"Describe the role of a firewall.",
+        a:"A firewall monitors incoming and outgoing network traffic and blocks or allows traffic according to defined security rules."
+      },
+      {
+        id:"sa17", section:"B", topic:"algorithms", marks:2,
+        q:"State two characteristics of a linear array.",
+        a:"Valid points include: fixed size, same data type for all elements, indexed access, or consecutive memory locations."
+      },
+      {
+        id:"sa18", section:"B", topic:"algorithms", marks:2,
+        q:"Name two searching algorithms.",
+        a:"Linear (sequential) search and binary search."
+      },
+      {
+        id:"sa19", section:"B", topic:"algorithms", marks:5,
+        q:"Write pseudocode for a subprogram that inputs X, searches an unsorted array, and outputs whether X is present.",
+        a:`A valid answer is:
+FOUND = false
+K = 0
+input X
+loop while K < size and not FOUND
+    if ARRAY[K] = X then
+        FOUND = true
+    end if
+    K = K + 1
+end loop
+if FOUND then
+    output("present")
+else
+    output("not present")
+end if`
+      },
+      {
+        id:"sa20", section:"B", topic:"algorithms", marks:6,
+        q:"Write pseudocode for bubble sort in descending order.",
+        a:`A valid answer is:
+FLAG = true
+loop while FLAG = true
+    FLAG = false
+    loop I from 0 to size - 2
+        if ARRAY[I] < ARRAY[I + 1] then
+            TEMP = ARRAY[I]
+            ARRAY[I] = ARRAY[I + 1]
+            ARRAY[I + 1] = TEMP
+            FLAG = true
+        end if
+    end loop
+end loop`
+      }
+    ];
+
+    const mcqQuestions = [
+      {
+        id:"m1", section:"A", topic:"hardware",
+        q:"Which register stores the address of the memory location being accessed?",
+        options:["MDR","PC","MAR","CIR"],
+        correct:2,
+        explanation:"The MAR stores the address of the memory location that will be read from or written to."
+      },
+      {
+        id:"m2", section:"A", topic:"hardware",
+        q:"Why is Unicode useful?",
+        options:[
+          "It reduces all files to 8 bits",
+          "It represents many languages and scripts",
+          "It only stores numbers",
+          "It replaces RAM"
+        ],
+        correct:1,
+        explanation:"Unicode supports a much larger range of characters than smaller character sets."
+      },
+      {
+        id:"m3", section:"A", topic:"hardware",
+        q:"Which statement about RAM is correct?",
+        options:[
+          "It is non-volatile",
+          "It is used only for backup",
+          "It is volatile memory",
+          "It is slower than magnetic tape"
+        ],
+        correct:2,
+        explanation:"RAM is volatile memory."
+      },
+      {
+        id:"m4", section:"A", topic:"hardware",
+        q:"What is the main benefit of cache memory?",
+        options:[
+          "It stores permanent backups",
+          "It speeds up access to frequently used data",
+          "It encrypts instructions",
+          "It replaces secondary storage"
+        ],
+        correct:1,
+        explanation:"Cache stores frequently used data and instructions for faster CPU access."
+      },
+      {
+        id:"m5", section:"A", topic:"logic",
+        q:"Abstraction is best described as:",
+        options:[
+          "Adding more detail to a system",
+          "Removing unnecessary detail",
+          "Encrypting data",
+          "Sorting records alphabetically"
+        ],
+        correct:1,
+        explanation:"Abstraction focuses on the essential features and hides unnecessary detail."
+      },
+      {
+        id:"m6", section:"A", topic:"networks",
+        q:"Which of the following is an OSI layer?",
+        options:["Compiler","Transport","Browser","Register"],
+        correct:1,
+        explanation:"Transport is one of the OSI layers."
+      },
+      {
+        id:"m7", section:"B", topic:"systems",
+        q:"A legacy system is:",
+        options:[
+          "A system written yesterday",
+          "An old system still in use",
+          "A computer virus",
+          "A backup-only system"
+        ],
+        correct:1,
+        explanation:"A legacy system is an older system that remains in use."
+      },
+      {
+        id:"m8", section:"B", topic:"systems",
+        q:"Which implementation method is safest but most expensive?",
+        options:["Direct changeover","Parallel running","Pilot","Phased"],
+        correct:1,
+        explanation:"Parallel running is safest because the old system is still available."
+      },
+      {
+        id:"m9", section:"B", topic:"networks",
+        q:"What does encryption mainly do?",
+        options:[
+          "Sorts packets",
+          "Compresses files",
+          "Turns readable data into unreadable ciphertext",
+          "Creates usernames"
+        ],
+        correct:2,
+        explanation:"Encryption converts plaintext into ciphertext."
+      },
+      {
+        id:"m10", section:"B", topic:"networks",
+        q:"A firewall is used to:",
+        options:[
+          "Increase monitor brightness",
+          "Block or allow traffic according to rules",
+          "Store all files permanently",
+          "Replace a VPN"
+        ],
+        correct:1,
+        explanation:"A firewall filters traffic using security rules."
+      },
+      {
+        id:"m11", section:"B", topic:"algorithms",
+        q:"Which search works on an unsorted array?",
+        options:["Binary search only","Linear search","Tree search only","Bubble search"],
+        correct:1,
+        explanation:"Linear search works on unsorted data."
+      },
+      {
+        id:"m12", section:"B", topic:"algorithms",
+        q:"Bubble sort in descending order swaps when:",
+        options:[
+          "Left value is greater than right value",
+          "Left value is less than right value",
+          "Values are equal",
+          "Index is odd"
+        ],
+        correct:1,
+        explanation:"For descending order, swap when the left value is smaller than the right value."
+      }
+    ];
+
+    let mode = "short";
+    let mcqAnswered = 0;
+    let mcqCorrect = 0;
+    const openedAnswers = new Set();
+    const answeredMcq = new Set();
+
+    function setMode(newMode){
+      mode = newMode;
+      document.getElementById("tab-short").classList.toggle("active", mode === "short");
+      document.getElementById("tab-mcq").classList.toggle("active", mode === "mcq");
+      document.getElementById("modeTitle").textContent = mode === "short" ? "Short-answer practice" : "Multiple-choice practice";
+      renderAll();
+    }
+
+    function getFiltered(list){
+      const section = document.getElementById("sectionFilter").value;
+      const topic = document.getElementById("topicFilter").value;
+      return list.filter(q => (section === "all" || q.section === section) && (topic === "all" || q.topic === topic));
+    }
+
+    function renderAll(){
+      const container = document.getElementById("questionContainer");
+      container.innerHTML = "";
+      const data = mode === "short" ? getFiltered(shortQuestions) : getFiltered(mcqQuestions);
+      document.getElementById("questionsVisible").textContent = data.length;
+
+      if(data.length === 0){
+        container.innerHTML = "<p class='small'>No questions match the current filters.</p>";
+        updateStats();
+        return;
+      }
+
+      data.forEach(q => {
+        const div = document.createElement("div");
+        div.className = "question-card";
+
+        if(mode === "short"){
+          const answerHtml = q.a.includes("\n") ? `<div class="code"><pre>${escapeHtml(q.a)}</pre></div>` : escapeHtml(q.a);
+          div.innerHTML = `
+            <p><strong>${q.id.toUpperCase()}.</strong> ${escapeHtml(q.q)} <span class="marks">[${q.marks}]</span></p>
+            <textarea placeholder="Write your answer here..."></textarea>
+            <div class="controls">
+              <button onclick="toggleAnswer('${q.id}')">Reveal model answer</button>
+            </div>
+            <div class="answer" id="ans-${q.id}">${answerHtml}</div>
+          `;
+        } else {
+          const options = q.options.map((opt, idx) => `
+            <div class="mcq-option" id="opt-${q.id}-${idx}" onclick="answerMcq('${q.id}', ${idx})">
+              <strong>${String.fromCharCode(65 + idx)}.</strong> ${escapeHtml(opt)}
+            </div>
+          `).join("");
+          div.innerHTML = `
+            <p><strong>${q.id.toUpperCase()}.</strong> ${escapeHtml(q.q)}</p>
+            <div class="mcq-options">${options}</div>
+            <div class="answer" id="ans-${q.id}">
+              <strong>Correct answer:</strong> ${String.fromCharCode(65 + q.correct)}. ${escapeHtml(q.options[q.correct])}<br><br>
+              ${escapeHtml(q.explanation)}
+            </div>
+          `;
+        }
+
+        container.appendChild(div);
+      });
+
+      updateStats();
+    }
+
+    function toggleAnswer(id){
+      const el = document.getElementById(`ans-${id}`);
+      const isOpen = el.style.display === "block";
+      el.style.display = isOpen ? "none" : "block";
+      if(!isOpen) openedAnswers.add(id);
+      else openedAnswers.delete(id);
+      updateStats();
+    }
+
+    function toggleAllAnswers(){
+      if(mode !== "short") return;
+      const answers = document.querySelectorAll(".answer");
+      const anyClosed = Array.from(answers).some(a => a.style.display !== "block");
+      answers.forEach(a => a.style.display = anyClosed ? "block" : "none");
+
+      if(anyClosed){
+        getFiltered(shortQuestions).forEach(q => openedAnswers.add(q.id));
+      } else {
+        getFiltered(shortQuestions).forEach(q => openedAnswers.delete(q.id));
+      }
+      updateStats();
+    }
+
+    function answerMcq(id, chosen){
+      if(answeredMcq.has(id)) return;
+      const q = mcqQuestions.find(x => x.id === id);
+      answeredMcq.add(id);
+      mcqAnswered++;
+
+      q.options.forEach((_, idx) => {
+        const el = document.getElementById(`opt-${id}-${idx}`);
+        if(idx === q.correct) el.classList.add("correct");
+        if(idx === chosen && idx !== q.correct) el.classList.add("incorrect");
+        if(idx === chosen) el.classList.add("selected");
+      });
+
+      if(chosen === q.correct) mcqCorrect++;
+      document.getElementById(`ans-${id}`).style.display = "block";
+      updateStats();
+    }
+
+    function nextRandomQuestion(){
+      const data = mode === "short" ? getFiltered(shortQuestions) : getFiltered(mcqQuestions);
+      if(data.length === 0) return;
+      const q = data[Math.floor(Math.random() * data.length)];
+      const target = document.querySelector(`#ans-${q.id}`)?.closest(".question-card") || document.querySelector(".question-card");
+      renderAll();
+      setTimeout(() => {
+        const el = document.querySelectorAll(".question-card");
+        const idx = data.findIndex(x => x.id === q.id);
+        if(el[idx]){
+          el[idx].scrollIntoView({behavior:"smooth", block:"start"});
+          el[idx].style.outline = "3px solid #2563eb";
+          setTimeout(() => el[idx].style.outline = "", 1400);
+        }
+      }, 50);
+    }
+
+    function showAllSections(){
+      document.getElementById("sectionFilter").value = "all";
+      renderAll();
+    }
+
+    function resetProgress(){
+      mcqAnswered = 0;
+      mcqCorrect = 0;
+      openedAnswers.clear();
+      answeredMcq.clear();
+      renderAll();
+    }
+
+    function updateStats(){
+      document.getElementById("mcqAnswered").textContent = mcqAnswered;
+      document.getElementById("mcqCorrect").textContent = mcqCorrect;
+      document.getElementById("answersOpened").textContent = openedAnswers.size;
+    }
+
+    function escapeHtml(str){
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
